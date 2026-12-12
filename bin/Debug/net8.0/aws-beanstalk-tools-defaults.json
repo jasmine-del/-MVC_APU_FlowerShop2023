@@ -1,0 +1,20 @@
+{
+  "region": "us-east-1",
+  "configuration": "Release",
+  "framework": "net8.0",
+  "self-contained": true,
+  "application": "MVCAPUFlowerShop2023",
+  "environment": "MVCAPUFlowerShop2023-dev-NPI000270",
+  "app-path": "/",
+  "iis-website": "Default Web Site",
+  "enable-xray": false,
+  "enhanced-health-type": "enhanced",
+  "additional-options": "\u0022aws:autoscaling:launchconfiguration,SecurityGroups\u0022=\u0022sg-0a616c604875a61a3,sg-0a6aa51b1000e20fa\u0022;\u0022aws:ec2:vpc,Subnets\u0022=\u0022subnet-09eed7a192df5a34a\u0022",
+  "solution-stack": "64bit Windows Server 2022 v2.23.10 running IIS 10.0",
+  "environment-type": "SingleInstance",
+  "cname": "mvcapuflowershop2023-dev-npi000270",
+  "instance-type": "t3a.small",
+  "key-pair": "vockey",
+  "instance-profile": "LabInstanceProfile",
+  "service-role": "LabRole"
+}

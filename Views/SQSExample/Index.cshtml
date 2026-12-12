@@ -1,0 +1,61 @@
+@model MVC_APU_FlowerShop2023.Models.reservationInfo
+
+@{
+    ViewData["Title"] = "Table Reservation";
+}
+
+<center>
+    <h1>Restaurant's Table Reservation Page</h1>
+    <br />
+    <hr />
+    <br />
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <p>
+        Current waiting customer amount:
+        <strong>@ViewBag.messageCount</strong>
+    </p>
+    <br />
+
+    <form id="form1"
+          asp-controller="SQSExample"
+          asp-action="sendMessage"
+          method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <label>Customer Name:</label>
+        <input asp-for="customer"
+               id="customer"
+               placeholder="e.g. Ali Ahmad"
+               required />
+        <br /><br />
+
+        <label>Number of Pax:</label>
+        <input asp-for="pax"
+               id="pax"
+               min="1"
+               max="10"
+               required />
+        <br /><br />
+
+        <label>Reservation Date:</label>
+        <input asp-for="ReservationDate"
+               id="reservationDate"
+               type="date"
+               min="@DateTime.Today.ToString("yyyy-MM-dd")"
+               required />
+        <br /><br />
+
+        <button type="submit" class="btn btn-dark">
+            Reserve Table!
+        </button>
+    </form>
+</center>

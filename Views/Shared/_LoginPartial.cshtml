@@ -1,0 +1,108 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using MVC_APU_FlowerShop2023.Areas.Identity.Data
+
+@inject SignInManager<MVC_APU_FlowerShop2023User> SignInManager
+@inject UserManager<MVC_APU_FlowerShop2023User> UserManager
+
+<ul class="navbar-nav account-menu">
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle account-toggle"
+               href="#"
+               id="accountDropdown"
+               role="button"
+               data-bs-toggle="dropdown"
+               aria-expanded="false">
+
+                <span class="account-avatar">
+                    @(UserManager.GetUserName(User)?.FirstOrDefault().ToString().ToUpper() ?? "U")
+                </span>
+
+                <span>My Account</span>
+
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end account-dropdown"
+                aria-labelledby="accountDropdown">
+
+                <li class="account-info">
+
+                    <span class="account-label">Signed in as</span>
+
+                    <div class="account-email">
+                        @UserManager.GetUserName(User)
+                    </div>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <span class="account-role">Administrator</span>
+                    }
+                    else
+                    {
+                        <span class="account-role">Customer</span>
+                    }
+
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider" />
+                </li>
+
+                <li>
+                    <a id="manage"
+                       class="dropdown-item"
+                       asp-area="Identity"
+                       asp-page="/Account/Manage/Index">
+                        Account Settings
+                    </a>
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider" />
+                </li>
+
+                <li>
+                    <form id="logoutForm"
+                          method="post"
+                          asp-area="Identity"
+                          asp-page="/Account/Logout"
+                          asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+
+                        <button id="logout"
+                                type="submit"
+                                class="dropdown-item logout-button">
+                            Logout
+                        </button>
+
+                    </form>
+                </li>
+
+            </ul>
+
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link login-link"
+               id="login"
+               asp-area="Identity"
+               asp-page="/Account/Login">
+                Login
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link register-link"
+               id="register"
+               asp-area="Identity"
+               asp-page="/Account/Register">
+                Create Account
+            </a>
+        </li>
+    }
+
+</ul>

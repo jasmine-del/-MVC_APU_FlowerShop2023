@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Broadcast Email";
+}
+
+<center>
+    <h1>Learn how to broadcast email using ASP.NET</h1>
+    <br />
+
+    <form method="post" asp-action="broadcastEmail" asp-controller="SNSExample">
+        <label>
+            Enter your sentence that you wish to broadcast:
+        </label>
+        <br /><br />
+
+        <textarea name="broadcastText"
+                  rows="5"
+                  cols="40"
+                  required></textarea>
+
+        <br /><br />
+
+        <input type="submit"
+               value="Broadcast Message to Email!"
+               class="btn btn-primary" />
+    </form>
+</center>

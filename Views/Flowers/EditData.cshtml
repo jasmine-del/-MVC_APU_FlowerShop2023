@@ -1,0 +1,54 @@
+@model MVC_APU_FlowerShop2023.Models.Flower
+
+<center>
+    <h1>Edit Current Flower Information:</h1>
+    <br /><hr /><br />
+
+    <form method="post" asp-action="UpdateData" asp-controller="Flowers" enctype="multipart/form-data">
+        <table border="1">
+            <tr>
+                <th><label asp-for="FlowerID"></label></th>
+                <td><input asp-for="FlowerID" readonly /></td>
+            </tr>
+
+            <tr>
+                <th><label asp-for="FlowerName"></label></th>
+                <td><input asp-for="FlowerName" /></td>
+                <td><span asp-validation-for="FlowerName"></span></td>
+            </tr>
+
+            <tr>
+                <th><label asp-for="FlowerType"></label></th>
+                <td><input asp-for="FlowerType" /></td>
+                <td><span asp-validation-for="FlowerType"></span></td>
+            </tr>
+
+            <tr>
+                <th><label asp-for="FlowerPrice"></label></th>
+                <td><input asp-for="FlowerPrice" /></td>
+                <td><span asp-validation-for="FlowerPrice"></span></td>
+            </tr>
+
+            <tr>
+                <th><label asp-for="FlowerProducedDate"></label></th>
+                <td><input asp-for="FlowerProducedDate" /></td>
+                <td><span asp-validation-for="FlowerProducedDate"></span></td>
+            </tr>
+
+            <tr>
+                <th><label asp-for="FlowerURL"></label></th>
+                <td>
+                    <input type="file" name="imagefile" accept="image/*" />
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="3" style="text-align:center">
+                    <button type="submit" class="btn-info">
+                        Update Flower Information
+                    </button>
+                </td>
+            </tr>
+        </table>
+    </form>
+</center>

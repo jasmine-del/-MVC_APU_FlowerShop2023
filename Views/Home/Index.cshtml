@@ -1,0 +1,217 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="home-hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">WELCOME TO FLOWER SHOP</span>
+
+        <h1>Beautiful Flowers.<br />Meaningful Moments.</h1>
+
+        <p>
+            Discover our collection of beautiful flowers,
+            explore our gallery, make reservations and
+            stay connected with our latest updates.
+        </p>
+
+        <div class="hero-actions">
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Flowers"
+                   asp-action="Index"
+                   class="hero-primary-btn">
+                    Explore Flowers
+                </a>
+            }
+            else
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="hero-primary-btn">
+                    Explore Flowers
+                </a>
+            }
+
+            <a asp-controller="ImageUpload"
+               asp-action="DisplayImageFromS3"
+               class="hero-secondary-btn">
+                View Gallery
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-decoration">
+        <span>✿</span>
+    </div>
+
+</section>
+
+<section class="home-features">
+
+    <div class="section-heading">
+
+        <span class="section-tag">OUR SERVICES</span>
+
+        <h2>Everything you need, in one place.</h2>
+
+        <p>
+            Explore our services and enjoy a seamless experience.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="home-feature-card">
+
+                <div class="feature-icon">🌷</div>
+
+                <h3>Flower Collection</h3>
+
+                <p>
+                    Explore our collection of flowers, varieties
+                    and pricing information.
+                </p>
+
+                <a asp-controller="Flowers"
+                   asp-action="Index"
+                   class="feature-link">
+                    Explore Collection →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="home-feature-card">
+
+                <div class="feature-icon">🖼️</div>
+
+                <h3>Image Gallery</h3>
+
+                <p>
+                    Discover beautiful flower images in our
+                    cloud-powered image gallery.
+                </p>
+
+                <a asp-controller="ImageUpload"
+                   asp-action="DisplayImageFromS3"
+                   class="feature-link">
+                    View Gallery →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="home-feature-card">
+
+                <div class="feature-icon">📅</div>
+
+                <h3>Table Reservation</h3>
+
+                <p>
+                    Reserve your table and submit your
+                    reservation conveniently online.
+                </p>
+
+                <a asp-controller="SQSExample"
+                   asp-action="Index"
+                   class="feature-link">
+                    Reserve Table →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="home-feature-card">
+
+                <div class="feature-icon">✉️</div>
+
+                <h3>Stay Connected</h3>
+
+                <p>
+                    Subscribe to receive our latest news,
+                    announcements and updates.
+                </p>
+
+                <a asp-controller="SNSExample"
+                   asp-action="Index"
+                   class="feature-link">
+                    Subscribe Now →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@if (User.IsInRole("Admin"))
+{
+    <section class="admin-home-section">
+
+        <div>
+            <span class="section-tag">ADMINISTRATION</span>
+
+            <h2>Manage your flower shop</h2>
+
+            <p>
+                Manage your flower collection, images
+                and customer announcements.
+            </p>
+        </div>
+
+        <div class="admin-home-actions">
+
+            <a asp-controller="Flowers"
+               asp-action="Index"
+               class="hero-primary-btn">
+                Manage Flowers
+            </a>
+
+            <a asp-controller="SNSExample"
+               asp-action="sendBroadcastEmail"
+               class="admin-outline-btn">
+                Broadcast Message
+            </a>
+
+        </div>
+
+    </section>
+}
+
+<section class="home-subscribe">
+
+    <span class="section-tag">KEEP IN TOUCH</span>
+
+    <h2>Never miss an update.</h2>
+
+    <p>
+        Subscribe to our notifications and stay informed
+        about our latest announcements.
+    </p>
+
+    <a asp-controller="SNSExample"
+       asp-action="Index"
+       class="hero-primary-btn">
+        Subscribe to Updates
+    </a>
+
+</section>

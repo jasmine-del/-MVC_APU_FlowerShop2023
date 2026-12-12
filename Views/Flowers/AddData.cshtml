@@ -1,0 +1,51 @@
+﻿@model MVC_APU_FlowerShop2023.Models.Flower
+
+@{
+    ViewData["Title"] = "AddData";
+}
+
+<center>
+    <h1>Add Data Example:</h1>
+    <hr />
+
+    <form asp-action="AddData" method="post" enctype="multipart/form-data">
+        <table>
+            <tr>
+                <th><label asp-for="FlowerName"></label></th>
+                <td><input asp-for="FlowerName" required /></td>
+                <td><span asp-validation-for="FlowerName"></span></td>
+            </tr>
+
+            <tr>
+                <th><label asp-for="FlowerType"></label></th>
+                <td><input asp-for="FlowerType" required /></td>
+                <td><span asp-validation-for="FlowerType"></span></td>
+            </tr>
+
+            <tr>
+                <th><label asp-for="FlowerProducedDate"></label></th>
+                <td><input asp-for="FlowerProducedDate" required /></td>
+                <td><span asp-validation-for="FlowerProducedDate"></span></td>
+            </tr>
+
+            <tr>
+                <th><label asp-for="FlowerPrice"></label></th>
+                <td><input asp-for="FlowerPrice" required /></td>
+                <td><span asp-validation-for="FlowerPrice"></span></td>
+            </tr>
+
+            <tr>
+                <th><label asp-for="FlowerURL"></label></th>
+                <td>
+                    <input type="file" name="imagefile" accept="image/*" />
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <button type="submit">Add Flower</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+</center>

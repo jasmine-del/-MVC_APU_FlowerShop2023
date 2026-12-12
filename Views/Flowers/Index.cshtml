@@ -1,0 +1,142 @@
+﻿@model List<Flower>
+
+@{
+    ViewData["Title"] = "Flower Collection";
+}
+
+<section class="flower-page">
+
+    <div class="flower-page-header">
+
+        <div>
+            <span class="section-tag">OUR COLLECTION</span>
+
+            <h1>Flower Collection</h1>
+
+            <p>Explore and manage our beautiful collection of flowers.</p>
+        </div>
+
+        <a asp-action="AddData"
+           asp-controller="Flowers"
+           class="flower-add-btn">
+            + Add Flower
+        </a>
+
+    </div>
+
+    <div class="flower-summary">
+        <span>Total Flowers</span>
+        <strong>@Model.Count</strong>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="flower-empty">
+
+            <div class="empty-icon">🌷</div>
+
+            <h3>No flowers available</h3>
+
+            <p>Add your first flower to start building your collection.</p>
+
+            <a asp-action="AddData" class="flower-add-btn">
+                + Add Flower
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col-xl-3 col-lg-4 col-md-6">
+
+                    <div class="flower-card">
+
+                        <div class="flower-image-wrapper">
+
+                            @if (!string.IsNullOrEmpty(item.FlowerURL))
+                            {
+                                <img src="@item.FlowerURL"
+                                     alt="@item.FlowerName"
+                                     class="flower-image"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="flower-no-image">
+                                    <span>🌷</span>
+                                    <p>No Image Available</p>
+                                </div>
+                            }
+
+                            <span class="flower-type-badge">
+                                @item.FlowerType
+                            </span>
+
+                        </div>
+
+                        <div class="flower-card-body">
+
+                            <span class="flower-id">
+                                FLOWER #@item.FlowerID
+                            </span>
+
+                            <h3>@item.FlowerName</h3>
+
+                            <div class="flower-details">
+
+                                <span>Produced Date</span>
+
+                                <strong>
+                                    @item.FlowerProducedDate.ToString("dd MMM yyyy")
+                                </strong>
+
+                            </div>
+
+                            <div class="flower-price">
+                                RM @item.FlowerPrice.ToString("N2")
+                            </div>
+
+                            <div class="flower-card-actions">
+
+                                <form asp-action="EditData"
+                                      asp-controller="Flowers"
+                                      asp-route-FlowerId="@item.FlowerID"
+                                      method="get">
+
+                                    <button type="submit"
+                                            class="flower-edit-btn">
+                                        Edit Flower
+                                    </button>
+
+                                </form>
+
+                                <form asp-action="DeleteData"
+                                      asp-controller="Flowers"
+                                      asp-route-FlowerId="@item.FlowerID"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete this flower?');">
+
+                                    <button type="submit"
+                                            class="flower-delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</section>

@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "SNS Subscription";
+}
+
+<center>
+    <h1>Subscription Form:</h1>
+    <br />
+
+    <form method="post" asp-action="subscription" asp-controller="SNSExample">
+        <div>
+            <input type="email"
+                   placeholder="Enter Your Email"
+                   name="EmailId"
+                   required />
+        </div>
+        <br />
+        <div>
+            <input type="submit"
+                   value="Subscribe"
+                   class="btn btn-primary" />
+        </div>
+    </form>
+</center>

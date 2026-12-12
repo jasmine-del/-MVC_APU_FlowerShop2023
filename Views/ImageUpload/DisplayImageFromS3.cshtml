@@ -1,0 +1,46 @@
+@model List<MVC_APU_FlowerShop2023.Models.GalleryImage>
+
+@{
+    ViewData["Title"] = "DisplayImageFromS3";
+}
+
+<center>
+    <h1>Display Flower Images from S3</h1>
+    <hr />
+
+    @foreach (var image in Model)
+    {
+        <div style="text-align:center; background-color:aqua; width:230px; height:320px; margin:30px; display:inline-block; padding:10px;">
+            <div style="width:210px; height:210px; padding:5px;">
+                <img src="@image.ImageURL"
+                     width="190"
+                     height="190"
+                     style="object-fit:cover;" />
+            </div>
+            <div style="display:flex; justify-content:center; gap:5px;">
+                <form asp-action="DeleteImage"
+                      asp-controller="ImageUpload"
+                      asp-route-ImageName="@image.ImageKey"
+                      method="post">
+                    <button type="submit" class="btn btn-danger">
+                        Delete
+                    </button>
+                </form>
+                <a asp-action="DownloadImage"
+                   asp-controller="ImageUpload"
+                   asp-route-ImageName="@image.ImageKey"
+                   class="btn btn-primary">
+                    Download
+                </a>
+            </div>
+            <div style="margin-top:10px;">
+                <a asp-action="GetPreSignedURLImage"
+                   asp-controller="ImageUpload"
+                   asp-route-ImageName="@image.ImageKey"
+                   class="btn btn-primary">
+                    Presigned URL Image
+                </a>
+            </div>
+        </div>
+    }
+</center>
